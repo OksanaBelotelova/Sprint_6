@@ -1,0 +1,39 @@
+import allure
+from selenium.webdriver.common.by import By
+from selenium.webdriver.support import expected_conditions
+from selenium.webdriver.support.wait import WebDriverWait
+
+
+class BasePage:
+
+    ORDER_HEADER_BUTTON = [By. XPATH, './/button[text() = "Заказать"]']
+    ORDER_MIDDLE_BUTTON = [By. XPATH,'.//button[contains(@class, "Button_Middle" )]']
+    SCOOTER_LOGO = [By. XPATH, './/a[contains(@class, "Header_LogoScooter")]']
+    YANDEX_LOGO = [By. XPATH, './/a[contains(@class, "Header_LogoYandex")]']
+
+    def __init__(self, driver):
+        self.driver = driver
+ 
+    @allure.step('Нажми на кнопку заказать')
+    def click_order_button(self, order_button):
+        self.driver.find_element(*order_button).click()
+    
+    @allure.step('Проскроль страницу до кнопки "Заказать"')
+    def scroll_to_element(self, element_locator):
+        element = self.driver.find_element(*element_locator)
+        self.driver.execute_script("arguments[0].scrollIntoView();", element)
+    
+    @allure.step('Нажми на логотип «Самоката»')
+    def click_scooter_logo(self):
+        self.driver.find_element(*self.SCOOTER_LOGO).click()
+    
+    @allure.step('Нажми на логотип «Яндекса»')
+    def click_yandex_logo(self):
+        self.driver.find_element(*self.YANDEX_LOGO).click()
+    
+    @allure.step('Проверь, что в новом окне через редирект откроется главная страница Дзена')
+    def switch_to_second_window(self):
+        newWindowHandler = self.driver.window_handles[1]
+        self.driver.switch_to.window(newWindowHandler)
+        WebDriverWait(self.driver, 10).until(expected_conditions.presence_of_element_located(
+            (By.ID, "LAYOUT_HEADER_APP_CONTAINER_MicroRoot")))
