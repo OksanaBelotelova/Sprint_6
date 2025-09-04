@@ -55,7 +55,7 @@ class OrderPage(BasePage):
 
     @allure.step('Подтверди заказ')
     def click_confirm_button(self):
-        WebDriverWait(self.driver, 10).until(expected_conditions.element_to_be_clickable(self.CONFIRM_BUTTON))
+        self.wait_until_clickable(self.CONFIRM_BUTTON)
         self.driver.find_element(*self.CONFIRM_BUTTON).click()
     
     @allure.step('Проверь, что появилось сообщение об успешном заказе')  
