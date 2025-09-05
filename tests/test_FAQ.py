@@ -20,7 +20,7 @@ class TestFAQ:
     def test_check_FAQ_answer(self, driver, arrow, answer, expected_text):
         
         faq = FAQ(driver)
-        faq.scroll_to_FAQ()
+        faq.scroll_to_element(arrow)
         faq.click_arrow_button(arrow)
         current_text = faq.get_answer_text(answer)
         assert current_text == expected_text

@@ -1,7 +1,6 @@
 import allure
 import pytest
 from pages.Order_page import OrderPage
-from selenium.webdriver.support.wait import WebDriverWait
 from data import TestDataOrder
 
 

@@ -17,21 +17,21 @@ class BasePage:
  
     @allure.step('Нажми на кнопку заказать')
     def click_order_button(self, order_button):
-        self.driver.find_element(*order_button).click()
+        self.find_element(order_button).click()
     
-    @allure.step('Проскроль страницу до кнопки "Заказать"')
+    @allure.step('Проскроль страницу')
     def scroll_to_element(self, element_locator):
-        element = self.driver.find_element(*element_locator)
-        self.driver.execute_script("arguments[0].scrollIntoView();", element)
+        element = self.find_element(element_locator)
+        self.execute_script("arguments[0].scrollIntoView();", element)
     
     @allure.step('Нажми на логотип «Самоката»')
     def click_scooter_logo(self):
-        self.driver.find_element(*self.SCOOTER_LOGO).click()
+        self.find_element(self.SCOOTER_LOGO).click()
     
     
     @allure.step('Нажми на логотип «Яндекса»')
     def click_yandex_logo(self):
-        self.driver.find_element(*self.YANDEX_LOGO).click()
+        self.find_element(self.YANDEX_LOGO).click()
     
     @allure.step('Проверь, что в новом окне через редирект откроется главная страница Дзена')
     def switch_to_second_window(self):
@@ -48,3 +48,9 @@ class BasePage:
     @allure.step('Проверь URL')
     def get_current_page(self):
         return self.driver.current_url
+    
+    def find_element(self, element):
+        return self.driver.find_element(*element)
+    
+    def execute_script(self, script, element):
+        self.driver.execute_script(script, element)
